@@ -641,18 +641,20 @@ details.it .body .full{grid-column:1/-1}
 @media (max-width:900px){.xph{width:min(74%,340px)!important}}
 @media (prefers-reduced-motion:reduce){.gr,.gcore{animation:none!important}}
 
-/* ===== clients v2: calm cross-fade grid ===== */
-.lgrid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:16px;margin:10px 5vw 0}
-.lc{position:relative;aspect-ratio:2/1;border-radius:20px;background:var(--wh);overflow:hidden;animation:lcb 7s ease-in-out infinite;animation-delay:var(--fd,0s);animation-play-state:paused;transition:background .4s}
-.lgrid.run .lc{animation-play-state:running}
-@keyframes lcb{50%{transform:translateY(-7px)}}
-.lc:hover{background:var(--y)}
-.lf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px 22px;opacity:0;transform:translateY(16px) scale(.94);transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.16,1,.3,1)}
-.lf.on{opacity:1;transform:none;transition-delay:.5s}
-.lf.out{opacity:0;transform:translateY(-16px) scale(.94);transition:opacity .6s ease,transform .9s ease}
-.lf img{max-width:100%;max-height:100%;object-fit:contain}
-.lf b{font:400 20px/1.1 Anton;color:#000;text-transform:uppercase;text-align:center}
-@media (max-width:700px){.lgrid{gap:10px}.lc{border-radius:14px}.lf{padding:10px 12px}}
+/* ===== clients v3: counter-rotating 3D logo rings ===== */
+.lgrid{position:relative;margin:0 auto;height:min(520px,62vw);min-height:300px;perspective:1300px;perspective-origin:50% 40%;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.lgrid.grab{cursor:grabbing}
+.lstage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform-style:preserve-3d}
+.lring{position:relative;width:var(--W);height:calc(var(--W) / 2);transform-style:preserve-3d;will-change:transform}
+.lt{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.li{width:100%;height:100%;border-radius:18px;background:var(--wh);display:flex;align-items:center;justify-content:center;padding:14px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s,box-shadow .3s}
+.li:hover{transform:scale(1.1);background:var(--y);box-shadow:0 0 0 3px var(--y),0 24px 50px -10px rgba(255,214,10,.35)}
+.li img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.li b{font:400 18px/1.1 Anton;color:#000;text-transform:uppercase;text-align:center}
+.lfloor{position:absolute;left:50%;bottom:4%;width:min(900px,90%);height:60px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,10,.22),rgba(255,214,10,0));pointer-events:none}
+.lgrid::before,.lgrid::after{content:'';position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
+.lgrid::before{left:0;background:linear-gradient(90deg,var(--bk2),transparent)}.lgrid::after{right:0;background:linear-gradient(-90deg,var(--bk2),transparent)}
+@media (max-width:700px){.lstage{gap:18px}.li{border-radius:12px;padding:8px 10px}.lgrid{height:300px}}
 
 .dwarpbtn{touch-action:none;-webkit-user-select:none;user-select:none}
 
@@ -671,11 +673,11 @@ details.it .body .full{grid-column:1/-1}
 .slive::before{content:'';width:7px;height:7px;border-radius:50%;background:#28c840;animation:slv 1.8s ease-in-out infinite}
 @keyframes slv{50%{opacity:.25}}
 .sscr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:0 0 15px 15px;container-type:size;background:#0d0d10}
-.sscr img{display:block;width:100%;height:auto;will-change:transform;animation:sscr 26s cubic-bezier(.45,0,.55,1) infinite alternate;animation-play-state:paused}
-#sites.run .sscr img{animation-play-state:running}
-.site.alt .sscr img{animation-delay:-9s}
-.site:hover .sscr img{animation-play-state:paused!important}
-@keyframes sscr{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.sscr img{display:block;width:100%;height:auto;will-change:transform;transform:translateY(0);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.site:hover .sscr img{transform:translateY(calc(-100% + 100cqh));transition:transform 9s cubic-bezier(.45,0,.55,1)}}
+.site.scr .sscr img{transform:translateY(calc(-100% + 100cqh));transition:transform 9s cubic-bezier(.45,0,.55,1)}
+.stap{position:absolute;left:50%;bottom:14px;translate:-50% 0;padding:7px 14px;border-radius:99px;background:rgba(10,10,10,.82);color:var(--y);font:600 12px 'Space Grotesk';pointer-events:none;opacity:0;transition:opacity .4s;z-index:2}
+@media (hover:none){.stap{opacity:1}.site.scr .stap{opacity:0}}
 .slogo{position:absolute;left:-18px;top:-26px;width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;padding:15px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:2;transform:translateZ(40px)}
 .slogo::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px dashed var(--y);animation:xspin2 16s linear infinite;animation-play-state:paused}
 #sites.run .slogo::after{animation-play-state:running}
@@ -689,7 +691,7 @@ details.it .body .full{grid-column:1/-1}
 .sgo b{display:inline-block;transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .site:hover .sgo{transform:translateY(-3px)}.site:hover .sgo b{transform:translate(3px,-3px) rotate(8deg)}
 @media (max-width:700px){.sdev,.site.alt .sdev{transform:rotateX(4deg)}.slogo{width:64px;height:64px;padding:11px;left:-6px;top:-22px}.sinfo{flex-direction:column;align-items:flex-start}.snum{top:-44px}}
-@media (prefers-reduced-motion:reduce){.sscr img{animation:none}}
+@media (prefers-reduced-motion:reduce){.sscr img{transition-duration:.01s!important}}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -996,17 +998,24 @@ const grid=$('#pg'),flt=$('#flt'),note=$('#note');
 function renderLogos(logos){
  const tiles=logos.length?logos.map(l=>`<img src="${esc(l.u)}" alt="${esc(l.n)}" loading="lazy" referrerpolicy="no-referrer">`):COMPANIES.map(c=>`<b>${esc(c)}</b>`);
  LG.set([...new Set(tiles)])}
-/* clients: a calm grid; one tile at a time gently cross-fades to another logo, never showing the same logo twice */
-const LG=(()=>{const g=$('#lgrid');let U=[],cells=[],q=[],vis=false,t=0,lastC=-1;
+/* clients: two counter-rotating 3D rings of logos; drag / swipe to fling them, hover slows them down */
+const LG=(()=>{const g=$('#lgrid');let U=[],rings=[],ang=0,vel=0,vis=false,raf=0,last=0,drag=null,hov=false;
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- function build(){if(!g)return;const n=Math.min(U.length,innerWidth<700?6:innerWidth<1100?8:10);const a=shuf(U);
-  g.style.setProperty('--cols',innerWidth<700?3:innerWidth<1100?4:5);
-  g.innerHTML=a.slice(0,n).map((h,i)=>`<div class="lc" style="--fd:${(-i*1.37%7).toFixed(2)}s"><div class="lf on">${h}</div><div class="lf"></div></div>`).join('');
-  cells=[...g.children].map((el,i)=>({el,cur:a[i],f:0}));q=a.slice(n)}
- function swap(){if(!vis||document.hidden||!q.length)return;let ci;do{ci=Math.floor(Math.random()*cells.length)}while(cells.length>1&&ci===lastC);lastC=ci;
-  const c=cells[ci],nx=q.shift();q.push(c.cur);c.cur=nx;const F=c.el.children,o=F[c.f],n=F[1-c.f];
-  n.innerHTML=nx;n.classList.remove('out');o.classList.remove('on');o.classList.add('out');void n.offsetWidth;n.classList.add('on');c.f=1-c.f}
- if(g)new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearInterval(t);if(vis)t=setInterval(swap,1700);g.classList.toggle('run',vis)},{rootMargin:'80px 0px'}).observe(g);
+ function ring(list,ph){const W=ph?120:200,G=ph?12:22;const S=shuf(list);let L=S.slice();while(L.length<8)L=L.concat(S);const N=L.length,R=Math.round(N*(W+G)/(2*Math.PI));
+  return{N,R,html:`<div class="lring" style="--R:${R}px;--W:${W}px">`+L.map((h,i)=>`<div class="lt" style="transform:rotateY(${(360/N*i).toFixed(2)}deg) translateZ(${R}px)"><div class="li">${h}</div></div>`).join('')+'</div>'}}
+ function build(){if(!g||!U.length)return;const ph=innerWidth<700;const a=ring(U,ph),b=ring(U,ph);
+  g.innerHTML=`<div class="lstage">${a.html}${b.html}</div><div class="lfloor"></div>`;
+  rings=[...g.querySelectorAll('.lring')].map((el,i)=>({el,R:i?b.R:a.R,dir:i?-1:1,off:i?180/b.N:0}));paint()}
+ function paint(){rings.forEach(r=>{r.el.style.transform=`translateZ(${-r.R}px) rotateX(-7deg) rotateY(${(r.dir*ang+r.off).toFixed(2)}deg)`})}
+ function tick(t){raf=vis?requestAnimationFrame(tick):0;if(document.hidden)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  if(!drag){vel+=((hov?2.5:8)-vel)*Math.min(1,dt*1.2);ang+=vel*dt;paint()}}
+ if(g){new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}},{rootMargin:'80px 0px'}).observe(g);
+  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=true});g.addEventListener('pointerleave',()=>{hov=false});
+  g.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang,lx:e.clientX,lt:performance.now(),v:0};g.classList.add('grab')});
+  addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-drag.lx;ang=drag.a-(e.clientX-drag.x)*.22;
+   if(now>drag.lt)drag.v=(-dx*.22)/((now-drag.lt)/1000);drag.lx=e.clientX;drag.lt=now;paint()},{passive:true});
+  const up=()=>{if(!drag)return;vel=Math.max(-420,Math.min(420,drag.v||vel));drag=null;g.classList.remove('grab')};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up)}
  let lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)>120){lw=innerWidth;build()}});
  return{set(list){if(list.join('')===U.join(''))return;U=list;build()}}})();
 function renderWork(){
@@ -1410,9 +1419,11 @@ const MYSITES=[{"name": "First Aid Centre of Sweden", "sub": "First aid, CPR &am
   return `<a class="site${i%2?' alt':''}" href="${w.url}" target="_blank" rel="noopener" data-a="up" style="--d:${(i*.12).toFixed(2)}s">
   <span class="snum">${String(i+1).padStart(2,'0')}</span>
   <div class="sdev"><div class="sbar"><i></i><i></i><i></i><span class="surl">${host}</span><span class="slive">Live</span></div>
-   <div class="sscr"><img src="${w.shot}" alt="${w.name} website" loading="lazy" decoding="async"></div>
+   <div class="sscr"><img src="${w.shot}" alt="${w.name} website" loading="lazy" decoding="async"><span class="stap">Tap to preview · tap again to visit</span></div>
    <span class="slogo"><img src="${w.logo}" alt="${w.name} logo"></span></div>
   <div class="sinfo"><div><h3>${w.name}</h3><p>${w.sub}</p><div class="stags">${w.tags.map(t=>`<em>${t}</em>`).join('')}</div></div><span class="sgo">Visit live <b>↗</b></span></div></a>`}).join('');
+ /* touch: 1st tap scrolls the preview down, 2nd tap opens the site */
+ if(matchMedia('(hover:none)').matches)g.addEventListener('click',e=>{const a=e.target.closest('.site');if(!a||a.classList.contains('scr'))return;e.preventDefault();g.querySelectorAll('.site.scr').forEach(x=>x.classList.remove('scr'));a.classList.add('scr')});
  const sec=$('#sites');new IntersectionObserver(es=>sec.classList.toggle('run',es[0].isIntersecting),{rootMargin:'100px 0px'}).observe(sec);
  if(typeof observeReveal==='function')observeReveal()})();
 </script>
